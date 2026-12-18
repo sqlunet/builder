@@ -2,9 +2,6 @@
 <project version="4">
   <component name="CompilerConfiguration">
     <annotationProcessing>
-      <profile default="true" name="Default" procOnly="true">
-        <processorPath useClasspath="false" />
-      </profile>
       <profile name="Maven default annotation processors profile" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
@@ -26,9 +23,5 @@
         <module name="pm" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel>
-      <module name="fn-jaxb" target="1.8" />
-      <module name="foreign" target="11" />
-    </bytecodeTargetLevel>
   </component>
 </project>
