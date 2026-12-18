@@ -1,1 +1,1 @@
-/opt/devel/oewn/oewn-tosql/queries/mysql-wn-vframe-query.sql
+../../../../oewn/oewn-tosql/queries/mysql-wn-vframe-query.sql

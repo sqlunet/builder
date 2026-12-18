@@ -1,1 +1,1 @@
-/opt/devel/oewn/oewn-tosql/queries/mysql-wn-basic-query.sql
+../../../../oewn/oewn-tosql/queries/mysql-wn-basic-query.sql
