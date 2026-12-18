@@ -4,7 +4,8 @@ set -Eeo pipefail
 on_err() {
   local exit_code=$?
   local line_no=${BASH_LINENO[0]}
-  echo "Error on line $line_no (exit code: $exit_code)."
+  local source_file=${BASH_SOURCE[1]}
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
 }
 trap on_err ERR
 
@@ -27,8 +28,8 @@ fi
 echo -e "${Y}O E W N${Z}"
 
 case "$from" in
-        oewn) echo -e "${bY}${K}oewn${Z}"
-                pushd nids/oewn > /dev/null
+        oewnbase) echo -e "${bY}${K}oewn${Z}"
+                pushd nids/oewn-base > /dev/null
                 for f in *.ser *.json; do
                     age "${f}"
                 done
