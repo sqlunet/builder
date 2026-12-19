@@ -21,10 +21,19 @@ JAR=$(readlink -m "${JAR}")
 vmargs='-Xmx9G -ea'
 
 # plus
-plus=
+dataset='-plus'
+
 if [ "$1" == "--plus" ]; then
-  plus="-plus"
-  shift
+  dataset="-plus"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--base" ]; then
+  dataset="-base"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--wn31" ]; then
+  dataset="-31"
+  [ "$#" -eq 0 ] || shift
 fi
 
 # module
@@ -51,14 +60,12 @@ fi
 # M A I N
 
 for m in ${modules}; do
-  echo -e "${Y}${m}${Z}"
+  echo -e "${bM}${W}${E}${m}${Z}${ZE}"
+  continue
   pushd "${m}" > /dev/null
   for t in ${targets}; do
-    echo -e "${M}${m} ${t}${Z} ${K}${m}.properties${Z}"
-    if [ "${t}" = "-base" ]; then
-      t=
-    fi
-    java ${vmargs} -cp "../${JAR}" org.semantikos.${m}.${m^}Module ${t} ${m}${plus}.properties
+    echo -e "${M}${m} ${t}${Z} ${K}${m}${dataset}.properties${Z}"
+    java ${vmargs} -cp "${JAR}" org.semantikos."${m}"."${m^}"Module "${t}" "${m}"${dataset}.properties
   done
   popd > /dev/null
 done
