@@ -17,6 +17,21 @@ source define_age.sh
 
 # A R G S
 
+# dataset
+dataset='--plus'
+if [ "$1" == "--plus" ]; then
+  dataset="--plus"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--base" ]; then
+  dataset="--base"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--wn31" ]; then
+  dataset="--wn31"
+  [ "$#" -eq 0 ] || shift
+fi
+
 from=$1
 [ "$#" -eq 0 ] || shift
 if [ -z "${from}" ]; then
@@ -24,8 +39,7 @@ if [ -z "${from}" ]; then
 fi
 
 # M A I N
-dataset='--plus'
-echo -e "${Y}O E W N${Z}"
+echo -e "${Y}S Q L U N E T${Z}"
 
 case "$from" in
         age|age_base) echo -e "${bY}${K}age base${Z}"
@@ -44,7 +58,7 @@ case "$from" in
                 popd  > /dev/null
                 ;&
 
-       age_w31) echo -e "${bY}${K}age 31${Z}"
+        age_w31) echo -e "${bY}${K}age 31${Z}"
                 pushd nids/wn31 > /dev/null
                 for f in *.ser *.json; do
                     age "${f}"
@@ -69,7 +83,7 @@ case "$from" in
         export) echo -e "${bY}${K}export${Z}"
                 echo -e "${Y}E X P O R T ${Z}"
                 ./build.sh ${dataset} "vn pb fn" "-export"
-                ;&
+                ;;
 
         build) echo -e "${bY}${K}build${Z}"
                 echo -e "${Y}B U I L D${Z}"

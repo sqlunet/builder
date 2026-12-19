@@ -53,14 +53,13 @@ targets="$1"
 [ "$#" -eq 0 ] || shift
 if [ "${targets}" == "" ]; then
   targets="-base -resolve -update"
-  echo "All targets: ${targets}"
+  echo -e "${K}All targets: ${targets}${Z}"
 fi
 
 # M A I N
 
 for m in ${modules}; do
   echo -e "${bM}${W}${E}${m}${Z}${ZE}"
-  continue
   pushd "${m}" > /dev/null
   for t in ${targets}; do
     echo -e "${M}${m} ${t}${Z} ${K}${m}${dataset}.properties${Z}"
