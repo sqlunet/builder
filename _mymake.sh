@@ -24,7 +24,7 @@ if [ -z "${from}" ]; then
 fi
 
 # M A I N
-dataset=''
+dataset='--plus'
 echo -e "${Y}O E W N${Z}"
 
 case "$from" in
@@ -79,7 +79,7 @@ case "$from" in
         pack) echo -e "${bY}${K}pack${Z}"
                 echo -e "${Y}P A C K${Z}"
                 ./pack.sh ${dataset}
-                ./pack31.sh ${dataset}
+                #./pack31.sh ${dataset}
                 ;&
 
         end) echo -e "${bY}${K}end${Z}"
