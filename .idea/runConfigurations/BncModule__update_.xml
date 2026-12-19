@@ -2,7 +2,7 @@
   <configuration default="false" name="BncModule (update)" type="Application" factoryName="Application" folderName="Modules">
     <option name="MAIN_CLASS_NAME" value="org.semantikos.bnc.BncModule" />
     <module name="bnc" />
-    <option name="PROGRAM_PARAMETERS" value="-update bnc.properties" />
+    <option name="PROGRAM_PARAMETERS" value="-update bnc-plus.properties" />
     <option name="VM_PARAMETERS" value="-ea" />
     <option name="WORKING_DIRECTORY" value="%MODULE_WORKING_DIR%" />
     <extension name="coverage">

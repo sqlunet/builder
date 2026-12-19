@@ -3,7 +3,7 @@
     <option name="INCLUDE_PROVIDED_SCOPE" value="true" />
     <option name="MAIN_CLASS_NAME" value="org.semantikos.sn.SnModule" />
     <module name="sn" />
-    <option name="PROGRAM_PARAMETERS" value="-export sn.properties" />
+    <option name="PROGRAM_PARAMETERS" value="-export sn-plus.properties" />
     <option name="VM_PARAMETERS" value="-ea" />
     <option name="WORKING_DIRECTORY" value="%MODULE_WORKING_DIR%" />
     <extension name="coverage">
