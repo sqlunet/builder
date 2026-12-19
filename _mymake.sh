@@ -73,8 +73,6 @@ case "$from" in
 
         build) echo -e "${bY}${K}build${Z}"
                 echo -e "${Y}B U I L D${Z}"
-                ./build.sh all
-                ;&
                 ./build.sh ${dataset} all
 
         pack) echo -e "${bY}${K}pack${Z}"
