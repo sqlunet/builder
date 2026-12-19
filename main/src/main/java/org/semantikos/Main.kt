@@ -116,20 +116,20 @@ class Main {
             val cwd = File(".").absolutePath
             println("CWD: $cwd")
             val module = args[0]
+            val wndata = args[1]
             val ops = args.slice(1..<args.size)
             val runModules = if ("all" == module) modules else listOf(module)
-            runModules.forEach { m ->
-                ops.forEach { o ->
-                    val args = if ("all" == o) arrayOf("data", "resolve", "update", "export") else arrayOf(o)
+            runModules.forEach { module ->
+                ops.forEach { op ->
+                    val args = if ("all" == op) arrayOf("data", "resolve", "update", "export") else arrayOf(op)
                     args.forEach {
-                        val args = if ("data" == it) listOf("$m.properties") else listOf("-$it", "$m.properties")
-                        val data = data(m, args)
-                        println(magenta("MODULE:$m OP:$it DATA:$data->${data.absolutePath} ARGS:${args.joinToString(separator = " ")}"))
-                        run(m, args)
+                        val args = if ("data" == it) listOf("$module.properties") else listOf("-$it", "$module-$wndata.properties")
+                        val data = data(module, args)
+                        println(magenta("MODULE:$module OP:$it DATA:$data->${data.absolutePath} ARGS:${args.joinToString(separator = " ")}"))
+                        run(module, args)
                     }
                 }
             }
         }
     }
 }
-
