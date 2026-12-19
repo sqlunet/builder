@@ -2,11 +2,13 @@
   <dictionary name="project">
     <words>
       <w>OEWN</w>
+      <w>dbmodules</w>
       <w>fnframe</w>
       <w>fnlexunit</w>
       <w>fnrole</w>
       <w>fnword</w>
       <w>nids</w>
+      <w>oewn</w>
       <w>pbrole</w>
       <w>pbrolesets</w>
       <w>pbword</w>
