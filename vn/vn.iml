@@ -11,6 +11,8 @@
       <excludeFolder url="file://$MODULE_DIR$/sql31" />
       <excludeFolder url="file://$MODULE_DIR$/nids" />
       <excludeFolder url="file://$MODULE_DIR$/nids_out" />
+      <excludeFolder url="file://$MODULE_DIR$/sql-base" />
+      <excludeFolder url="file://$MODULE_DIR$/sql-plus" />
     </content>
   </component>
 </module>
