@@ -116,38 +116,98 @@
                                     </manifestEntries>
                                     <mainClass>org.semantikos.Main</mainClass>
                                 </transformer>
+
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>bnc.properties</resource>
-                                    <file>${project.parent.basedir}/bnc/bnc.properties</file>
+                                    <resource>bnc-31.properties</resource>
+                                    <file>${project.parent.basedir}/bnc/bnc-31.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>sn.properties</resource>
-                                    <file>${project.parent.basedir}/sn/sn.properties</file>
+                                    <resource>bnc-base.properties</resource>
+                                    <file>${project.parent.basedir}/bnc/bnc-base.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>vn.properties</resource>
-                                    <file>${project.parent.basedir}/vn/vn.properties</file>
+                                    <resource>bnc-plus.properties</resource>
+                                    <file>${project.parent.basedir}/bnc/bnc-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>sn-31.properties</resource>
+                                    <file>${project.parent.basedir}/sn/sn-31.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>pb.properties</resource>
-                                    <file>${project.parent.basedir}/pb/pb.properties</file>
+                                    <resource>sn-base.properties</resource>
+                                    <file>${project.parent.basedir}/sn/sn-base.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>pb31.properties</resource>
-                                    <file>${project.parent.basedir}/pb31/pb31.properties</file>
+                                    <resource>sn-plus.properties</resource>
+                                    <file>${project.parent.basedir}/sn/sn-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>vn-31.properties</resource>
+                                    <file>${project.parent.basedir}/vn/vn-31.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>sl.properties</resource>
-                                    <file>${project.parent.basedir}/sl/sl.properties</file>
+                                    <resource>vn-base.properties</resource>
+                                    <file>${project.parent.basedir}/vn/vn-base.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>pm.properties</resource>
-                                    <file>${project.parent.basedir}/pm/pm.properties</file>
+                                    <resource>vn-plus.properties</resource>
+                                    <file>${project.parent.basedir}/vn/vn-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>pb-31.properties</resource>
+                                    <file>${project.parent.basedir}/pb/pb-31.properties</file>
                                 </transformer>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
-                                    <resource>su.properties</resource>
-                                    <file>${project.parent.basedir}/su/su.properties</file>
+                                    <resource>pb-base.properties</resource>
+                                    <file>${project.parent.basedir}/pb/pb-base.properties</file>
                                 </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>pb-plus.properties</resource>
+                                    <file>${project.parent.basedir}/pb/pb-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>sl-31.properties</resource>
+                                    <file>${project.parent.basedir}/sl/sl-31.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>sl-base.properties</resource>
+                                    <file>${project.parent.basedir}/sl/sl-base.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>sl-plus.properties</resource>
+                                    <file>${project.parent.basedir}/sl/sl-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>pm-31.properties</resource>
+                                    <file>${project.parent.basedir}/pm/pm-31.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>pm-base.properties</resource>
+                                    <file>${project.parent.basedir}/pm/pm-base.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>pm-plus.properties</resource>
+                                    <file>${project.parent.basedir}/pm/pm-plus.properties</file>
+                                </transformer>
+
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>su-31.properties</resource>
+                                    <file>${project.parent.basedir}/su/su-31.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>su-base.properties</resource>
+                                    <file>${project.parent.basedir}/su/su-base.properties</file>
+                                </transformer>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
+                                    <resource>su-plus.properties</resource>
+                                    <file>${project.parent.basedir}/su/su-plus.properties</file>
+                                </transformer>
+
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.IncludeResourceTransformer">
                                     <resource>legacy.properties</resource>
                                     <file>${project.parent.basedir}/legacy/legacy.properties</file>
@@ -158,6 +218,10 @@
                                     <artifact>*:*</artifact>
                                     <excludes>
                                         <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <exclude>META-INF/DEPENDENCIES.MF</exclude>
+                                        <exclude>META-INF/LICENSE</exclude>
+                                        <exclude>META-INF/NOTICE</exclude>
+                                        <exclude>module-info.class</exclude>
                                     </excludes>
                                 </filter>
                             </filters>
