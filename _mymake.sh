@@ -27,8 +27,8 @@ if [ "$1" == "--base" ]; then
   dataset="--base"
   [ "$#" -eq 0 ] || shift
 fi
-if [ "$1" == "--wn31" ]; then
-  dataset="--wn31"
+if [ "$1" == "--31" ]; then
+  dataset="--31"
   [ "$#" -eq 0 ] || shift
 fi
 
@@ -83,7 +83,7 @@ case "$from" in
         export) echo -e "${bY}${K}export${Z}"
                 echo -e "${Y}E X P O R T ${Z}"
                 ./build.sh ${dataset} "vn pb fn" "-export"
-                ;;
+                ;&
 
         build) echo -e "${bY}${K}build${Z}"
                 echo -e "${Y}B U I L D${Z}"

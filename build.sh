@@ -30,7 +30,7 @@ if [ "$1" == "--base" ]; then
   dataset="-base"
   [ "$#" -eq 0 ] || shift
 fi
-if [ "$1" == "--wn31" ]; then
+if [ "$1" == "--31" ]; then
   dataset="-31"
   [ "$#" -eq 0 ] || shift
 fi

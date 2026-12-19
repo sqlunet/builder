@@ -1,6 +1,13 @@
 #!/bin/bash
 
-set -e
+set -Eeo pipefail
+on_err() {
+  local exit_code=$?
+  local line_no=${BASH_LINENO[0]}
+  local source_file=${BASH_SOURCE[1]}
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
+}
+trap on_err ERR
 
 # -compat
 # outdir
@@ -12,15 +19,6 @@ JAR=$(readlink -m "${JAR}")
 
 source define_colors.sh
 
-# -compat
-if [ "$1" == "-compat" ]; then
-  compatswitch="-compat"
-  shift
-  echo -e "${Y}compat mode${Z}"
-else
-  compatswitch=
-fi
-
 # dataset
 dataset='-plus'
 if [ "$1" == "--plus" ]; then
@@ -31,9 +29,18 @@ if [ "$1" == "--base" ]; then
   dataset="-base"
   [ "$#" -eq 0 ] || shift
 fi
-if [ "$1" == "--wn31" ]; then
+if [ "$1" == "--31" ]; then
   dataset="-31"
   [ "$#" -eq 0 ] || shift
+fi
+
+# -compat
+if [ "$1" == "-compat" ]; then
+  compatswitch="-compat"
+  shift
+  echo -e "${Y}compat mode${Z}"
+else
+  compatswitch=
 fi
 
 # module
@@ -74,7 +81,7 @@ for module in ${modules}; do
     # specified sqls
     for sql in ${inputs}; do
       echo -e "${M}${sql}/${type}${Z}"
-      java -ea -cp "${JAR}" org.semantikos.common.SchemaGenerator ${compatswitch} "${module}" "${outdir}" "${indir}" "${sql}"
+      echo java -ea -cp "${JAR}" org.semantikos.common.SchemaGenerator ${compatswitch} "${module}" "${outdir}" "${indir}" "${sql}"
     done
   else
     # all sqls
