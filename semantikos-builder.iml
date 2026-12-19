@@ -9,6 +9,7 @@
       <excludeFolder url="file://$MODULE_DIR$/semantikos" />
       <excludeFolder url="file://$MODULE_DIR$/sers" />
       <excludeFolder url="file://$MODULE_DIR$/temp" />
+      <excludeFolder url="file://$MODULE_DIR$/nids" />
     </content>
   </component>
 </module>
