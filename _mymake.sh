@@ -63,7 +63,7 @@ case "$from" in
                 
         schema) echo -e "${bY}${K}schema${Z}"
                 echo -e "${Y}S C H E M A${Z}"
-                ./generate-schema.sh all
+                ./generate-schema.sh ${dataset} all
                 ;&
                 
         export) echo -e "${bY}${K}export${Z}"
@@ -79,7 +79,6 @@ case "$from" in
         pack) echo -e "${bY}${K}pack${Z}"
                 echo -e "${Y}P A C K${Z}"
                 ./pack.sh ${dataset}
-                #./pack31.sh ${dataset}
                 ;&
 
         end) echo -e "${bY}${K}end${Z}"

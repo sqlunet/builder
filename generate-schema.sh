@@ -21,6 +21,21 @@ else
   compatswitch=
 fi
 
+# dataset
+dataset='-plus'
+if [ "$1" == "--plus" ]; then
+  dataset="-plus"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--base" ]; then
+  dataset="-base"
+  [ "$#" -eq 0 ] || shift
+fi
+if [ "$1" == "--wn31" ]; then
+  dataset="-31"
+  [ "$#" -eq 0 ] || shift
+fi
+
 # module
 module="$1"
 if [ "${module}" == "" ]; then
@@ -37,7 +52,7 @@ fi
 # outdir
 outbase="$1"
 if [ "${outbase}" == "" ]; then
-  outbase="sql"
+  outbase="sql${dataset}"
 fi
 [ "$#" -eq 0 ] || shift
 
@@ -58,17 +73,16 @@ for module in ${modules}; do
   if [ "${inputs}" != "" ]; then
     # specified sqls
     for sql in ${inputs}; do
-      base=$(basename ${sql})
       echo -e "${M}${sql}/${type}${Z}"
       java -ea -cp "${JAR}" org.semantikos.common.SchemaGenerator ${compatswitch} "${module}" "${outdir}" "${indir}" "${sql}"
     done
   else
     # all sqls
-    echo -e "${C}$(readlink -f ${outdir})${Z}"
+    echo -e "${C}$(readlink -f "${outdir}")${Z}"
     for db in mysql sqlite; do
       for type in create index reference anchor cleanup views; do
         echo -e "${M}${db}/${type}${Z}"
-        java -ea -cp "${JAR}" org.semantikos.common.SchemaGenerator ${compatswitch} "${module}" "${outdir}/${db}/${type}" "${db}/${type}" $*
+        java -ea -cp "${JAR}" org.semantikos.common.SchemaGenerator ${compatswitch} "${module}" "${outdir}/${db}/${type}" "${db}/${type}" "$@"
       done
     done
   fi
