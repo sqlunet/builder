@@ -9,6 +9,13 @@ on_err() {
 }
 trap on_err ERR
 
+# ./_mymake.sh --31
+# ./_mymake.sh --31
+# ./_mymake.sh --31
+# ./_mymake.sh --31 build
+# ./_mymake.sh --31 build
+# ./_mymake.sh --31 build
+
 # S O U R C E
 
 source define_colors.sh
