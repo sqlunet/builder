@@ -15,7 +15,8 @@ trap on_err ERR
 
 source define_colors.sh
 
-JAR=semantikos-builder.jar
+JAR=sqlunet-builder.jar
+JAR=$(readlink -m "${JAR}")
 
 vmargs='-Xmx9G -ea'
 

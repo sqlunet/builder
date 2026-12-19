@@ -2,7 +2,7 @@
 
 source define_colors.sh
 
-JAR=semantikos-builder.jar
+JAR=sqlunet-builder.jar
 JAR=$(readlink -m "${JAR}")
 
 function generate()
