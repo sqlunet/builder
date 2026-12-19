@@ -42,13 +42,6 @@
 
         <dependency>
             <groupId>org.semantikos-builder</groupId>
-            <artifactId>pb31</artifactId>
-            <version>${project.parent.version}</version>
-            <scope>compile</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.semantikos-builder</groupId>
             <artifactId>sl</artifactId>
             <version>${project.parent.version}</version>
             <scope>compile</scope>
