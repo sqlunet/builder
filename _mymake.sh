@@ -28,7 +28,7 @@ fi
 echo -e "${Y}O E W N${Z}"
 
 case "$from" in
-        oewnbase) echo -e "${bY}${K}oewn${Z}"
+        age|age_base) echo -e "${bY}${K}age base${Z}"
                 pushd nids/oewn-base > /dev/null
                 for f in *.ser *.json; do
                     age "${f}"
@@ -36,8 +36,16 @@ case "$from" in
                 popd  > /dev/null
                 ;&
 
-        oewnplus) echo -e "${bY}${K}oewnplus${Z}"
-                pushd nids/oewn-plus > /dev/null
+        age_plus) echo -e "${bY}${K}age plus${Z}"
+                 pushd nids/oewn-plus > /dev/null
+                 for f in *.ser *.json; do
+                     age "${f}"
+                 done
+                 popd  > /dev/null
+                 ;&
+
+       age_w31) echo -e "${bY}${K}age 31${Z}"
+                pushd nids/wn31 > /dev/null
                 for f in *.ser *.json; do
                     age "${f}"
                 done
