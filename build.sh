@@ -35,7 +35,7 @@ fi
 shift
 modules="${module}"
 if [ "${modules}" == "all" ]; then
-  modules="bnc sn vn pb pb31 fn sl su pm"
+  modules="bnc sn vn pb fn sl su pm"
   echo -e "${K}All modules: ${modules}${Z}"
 fi
 
