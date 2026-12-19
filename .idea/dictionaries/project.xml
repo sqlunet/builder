@@ -2,7 +2,17 @@
   <dictionary name="project">
     <words>
       <w>OEWN</w>
+      <w>fnframe</w>
+      <w>fnlexunit</w>
+      <w>fnrole</w>
+      <w>fnword</w>
       <w>nids</w>
+      <w>pbrole</w>
+      <w>pbrolesets</w>
+      <w>pbword</w>
+      <w>vnclass</w>
+      <w>vnrole</w>
+      <w>vnword</w>
     </words>
   </dictionary>
 </component>
