@@ -16,12 +16,14 @@ class LegacyModule private constructor(
             when {
                 args[i].startsWith("from=") -> props.setProperty("from", args[i].substring(5))
                 args[i].startsWith("to=") -> props.setProperty("to", args[i].substring(3))
+                else -> throw IllegalArgumentException(args[i])
             }
         }
         try {
             when (args[1]) {
                 "synsets" -> SynsetToSynsetProcessor(props).run()
                 "sensekeys" -> SenseToSensekeyProcessor(props).run()
+                else -> throw IllegalArgumentException(args[1])
             }
         } catch (e: IOException) {
             e.printStackTrace()
