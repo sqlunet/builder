@@ -20,9 +20,8 @@ JAR=$(readlink -m "${JAR}")
 
 vmargs='-Xmx9G -ea'
 
-# plus
+# dataset
 dataset='-plus'
-
 if [ "$1" == "--plus" ]; then
   dataset="-plus"
   [ "$#" -eq 0 ] || shift
