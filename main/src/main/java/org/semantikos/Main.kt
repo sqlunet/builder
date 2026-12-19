@@ -18,6 +18,7 @@ import java.io.FileInputStream
 import java.io.IOException
 import java.net.URL
 import java.util.*
+import java.util.logging.LogManager
 
 /**
  * Main class
@@ -113,6 +114,10 @@ class Main {
 
         @JvmStatic
         fun main(args: Array<String>) {
+            Main::class.java.getResourceAsStream("/logging.properties")?.use { stream ->
+                LogManager.getLogManager().readConfiguration(stream)
+            }
+
             val cwd = File(".").absolutePath
             println("CWD: $cwd")
             val module = args[0]
