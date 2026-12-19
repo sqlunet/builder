@@ -16,7 +16,7 @@ import java.util.*
 class ResolvingUpdater(conf: Properties) : ResolvingInserter(conf) {
     init {
         // output
-        outDir = File(conf.getProperty("pm_outdir_updated", "sql/data_updated"))
+        outDir = File(conf.getProperty("pb_outdir_updated", "sql/data_updated"))
         if (!outDir.exists()) {
             outDir.mkdirs()
         }
