@@ -8,7 +8,6 @@ import org.semantikos.common.AnsiColors.grey
 import org.semantikos.common.AnsiColors.magenta
 import org.semantikos.fn.FnModule
 import org.semantikos.pb.PbModule
-import org.semantikos.pb31.Pb31Module
 import org.semantikos.pm.PmModule
 import org.semantikos.sl.SlModule
 import org.semantikos.sn.SnModule
@@ -34,7 +33,6 @@ class Main {
             "sn",
             "vn",
             "pb",
-            "pb31",
             "sl",
             "fn",
             "pm",
@@ -86,7 +84,6 @@ class Main {
                 "sn"   -> SnModule::class.java
                 "vn"   -> VnModule::class.java
                 "pb"   -> PbModule::class.java
-                "pb31" -> Pb31Module::class.java
                 "sl"   -> SlModule::class.java
                 "fn"   -> FnModule::class.java
                 "pm"   -> PmModule::class.java
