@@ -148,15 +148,18 @@ case "$from" in
 
        columns) echo -e "${Y}columns${Z}"
                 echo -e "${Y}C O L U M N S${Z}"
-                for t in ${drop_tables}; do
-                   sql="ALTER TABLE ${t} DROP COLUMN word;"
+                for tc in ${drop_cols_from_tables}; do
+                   IFS='#' read -ra table_column <<< "$tc";
+                   t="${table_column[0]}"
+                   c="${table_column[1]}"
+                   sql="ALTER TABLE ${t} DROP COLUMN $c;"
                    sqlite3 "${dest_semantikos_db}" "$sql"
                 done
                 ;&
 
        textsearch) echo -e "${Y}textsearch${Z}"
                 echo -e "${Y}A D D   T E X T S E A R C H   A N D    V I E W   I N   N O N - D I S T   D B${Z}"
-                for ts in ${tss}; do
+                for ts in ${textsearch_keys}; do
                     sqlite3 -init "sql/textsearch-${ts}-sqlite.sql" "${dest_semantikos_db}" .quit
                 done
                 sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_semantikos_db}" .quit
