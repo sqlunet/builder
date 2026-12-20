@@ -55,8 +55,10 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc'
         export drop_tables='bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs'
-        export add_indexes=''
+        export add_indexes='wn'
         export tss="wn"
+        export source_trim='DELETE FROM sources WHERE name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'BNC' AND name <> 'SyntagNet''
+        export view='views-wn-sqlite.sql'
         ;;
 
 'wn')
@@ -67,8 +69,9 @@ case "$1" in
         export other_modules='bnc'
         export xsql='sources'
         export drop_tables='bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs'
-        export add_indexes=''
+        export add_indexes='wn'
         export tss="wn"
+        export source_trim='DELETE FROM sources WHERE name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'BNC' AND name <> 'SyntagNet''
         ;;
 
 'sn')
@@ -81,6 +84,9 @@ case "$1" in
         export drop_tables='bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs'
         export add_indexes=''
         export tss="wn sn"
+        export source_trim='DELETE FROM sources WHERE name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'SyntagNet' AND name <> 'BNC''
+      	export drop_column="ALTER TABLE sn_syntagms DROP COLUMN sensekey1;"
+	      export drop_column2="ALTER TABLE sn_syntagms DROP COLUMN sensekey2;"
         ;;
 
 'vn')
@@ -91,8 +97,11 @@ case "$1" in
         export other_modules='bnc vn'
         export xsql='sources'
         export drop_tables='vn_words pb_words bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs'
-        export tss="wn vn"
-        export add_indexes=''
+        export tss="vn"
+        export add_indexes='vn'
+        export source_trim='DELETE FROM sources WHERE name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'VerbNet' AND name <> 'PropBank' AND name <> 'SyntagNet''
+      	export drop_column="ALTER TABLE vn_words DROP COLUMN word;"
+ 	      export drop_column2="ALTER TABLE pb_words DROP COLUMN word;"
         ;;
 
 'fn')
