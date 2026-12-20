@@ -83,11 +83,6 @@ case "$from" in
                 ./generate-legacy.sh all
                 ;&
                 
-        schema) echo -e "${bY}${K}schema${Z}"
-                echo -e "${Y}S C H E M A${Z}"
-                ./generate-schema.sh ${dataset} all
-                ;&
-                
         export) echo -e "${bY}${K}export${Z}"
                 echo -e "${Y}E X P O R T ${Z}"
                 ./build.sh ${dataset} "vn pb fn" "-export"
@@ -96,6 +91,11 @@ case "$from" in
         build) echo -e "${bY}${K}build${Z}"
                 echo -e "${Y}B U I L D${Z}"
                 ./build.sh ${dataset} all
+                ;&
+
+        postbuild|schema) echo -e "${bY}${K}schema${Z}"
+                echo -e "${Y}S C H E M A${Z}"
+                ./generate-schema.sh ${dataset} all
                 ;&
 
         pack) echo -e "${bY}${K}pack${Z}"
