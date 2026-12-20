@@ -18,6 +18,14 @@ source define_build.sh
 
 # A R G S
 
+# target
+case "$1" in
+	'xn'|'wn'|'ewn'|'vn'|'sn'|'fn')
+		target="$1"
+		[ "$#" -eq 0 ] || shift
+		;;
+esac
+
 # dataset
 case "$1" in
 	'--plus'|'--base'|'--31')
@@ -32,6 +40,10 @@ from=$1
 if [ -z "${from}" ]; then
   from=initial
 fi
+
+echo "target: $target"
+echo "dataset: $dataset"
+echo "from: $from"
 
 # M A I N
 
@@ -49,7 +61,7 @@ case "$from" in
               ;;
                 
 	      make) echo -e "${bY}${K}make${Z}"
-	            ./make.sh "${dataset}" "${TAG}" "${BUILD}" "$1"
+	            ./make.sh "${target}" "${dataset}" "${TAG}" "${BUILD}" $1
 		          ;;
 
         upload) echo -e "${bY}${K}upload${Z}"
@@ -58,6 +70,6 @@ case "$from" in
               ;&
 
         end) echo -e "${bY}${K}end${Z}"
-                ;;
+              ;;
 esac
 

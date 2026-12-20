@@ -18,29 +18,45 @@ source define_distrib.sh xn
 
 # P A R A M S
 
-# plus, base, 31
-dataset="$1"
-dataset="${dataset:2}"
-if [ -z "$dataset" ]; then
-	dataset='plus'
+echo "from $*"
+
+# xn,wn,ewn,vn,sn,fn
+target="$1"
+if [ -z "$target" ]; then
+	echo "define target as 1st param [xn,wn,ewn,vn,sn,fn]"
+	exit 1
 fi
 
-tag=$2
-if [ -z "${tag}" ]; then
-	echo "define tag as 2nd param"
+# plus, base, 31
+dataset="$2"
+dataset="${dataset:2}"
+if [ -z "$dataset" ]; then
+	echo "define dataset as 2nd param [--plus,--base,--31]"
 	exit 2
 fi
 
-version=$3
-if [ -z "${version}" ]; then
-	echo "define version as 3rd param"
+tag="$3"
+if [ -z "${tag}" ]; then
+	echo "define tag as 2nd param [2026,31]"
 	exit 3
 fi
 
-from=$4
+version="$4"
+if [ -z "${version}" ]; then
+	echo "define version as 4th param []"
+	exit 4
+fi
+
+from="$5"
 if [ -z "${from}" ]; then
 	from=initial
 fi
+
+echo "target: $target"
+echo "dataset: $dataset"
+echo "tag: $tag"
+echo "version: $version"
+echo "from: $from"
 
 # D I R S
 
@@ -181,4 +197,8 @@ case "$from" in
                   mv "${dest_db}" dist/
                   fi
                 ;;
+
+       params) echo -e "${bY}${K}params${Z}"
+                echo "params $1 $2 $3 $4"
+                ;&
 esac
