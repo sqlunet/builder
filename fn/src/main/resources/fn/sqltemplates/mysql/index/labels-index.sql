@@ -1,1 +1,1 @@
-ALTER TABLE ${labels.table} ADD CONSTRAINT `pk_@{labels.table}` PRIMARY KEY (${labels.labelid});
+ALTER TABLE ${labels.table} ADD CONSTRAINT `pk_@{labels.table}` PRIMARY KEY (${labels.layerid},${labels.labelid},${labels.labeltypeid});
