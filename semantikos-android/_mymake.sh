@@ -45,7 +45,7 @@ case "$from" in
                 
         prepare) echo -e "${bY}${K}prepare${Z}"
               confirm_or_exit "Prepare"
-		          ./_prepare.sh $dataset
+		          ./_prepare.sh "$dataset"
               ;;
                 
 	      makexn) echo -e "${BG_B}${W} XN ${tag} ${version} ${Z}"

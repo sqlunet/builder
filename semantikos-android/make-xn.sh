@@ -76,6 +76,10 @@ done
 echo -e "${Y}V A C U U M ${Z}"
 sqlite3 "${dest_db}" 'VACUUM'
 
+echo "${G}db=${dest_db}${Z}"
+exit
+
+
 echo -e "${Y}I N D I C E S${Z}"
 sqlite3 -init "sql/indexes-all-sqlite.sql" "${dest_db}" .quit
 

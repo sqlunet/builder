@@ -35,16 +35,21 @@ function check()
 	echo -e "${G}${f}${Z}"
 }
 
+function gen_indexes() {
+  local unzipped_dir="$1"
+  echo -e "${M}gen indexes in ${unzipped_dir}${Z}"
+  awk 'match($0, /`[^`]*`/) { print substr($0, RSTART, RLENGTH) }' "${unzipped_dir}"/sql/sqlite/index/*.sql
+}
+
 function remove_indexes() {
   local unzipped_dir="$1"
   echo -e "${M}removing indexes in ${unzipped_dir}${Z}"
-  rm -f "${unzipped_dir}"/sql/sqlite/index/*
+  rm -f "${unzipped_dir}"/sql/sqlite/index/*.sql
 }
 
 function tweak_script() {
   local unzipped_dir="$1"
   echo -e "${M}tweaking restore script in ${unzipped_dir}${Z}"
-  sed -i 's/-a "${op}" == "reference"/-a "${op}" == "index" -o "${op}" == "reference"/' "${unzipped_dir}"/restore-sqlite.sh
   sed -i -r 's/sqlite3 (.*)$/sqlite3 -bail \1 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"/g' "${unzipped_dir}"/restore-sqlite.sh
 }
 
@@ -93,7 +98,7 @@ for k in ${KEYS_ZIPS}; do
     pushd "${dir}" > /dev/null || exit
       ln -s "${z}" "./${k}.zip"
       unzip -q "${z}" -d "${k}"
-      remove_indexes "${dir}/${k}"
+      gen_indexes "${dir}/${k}"
       tweak_script "${dir}/${k}"
     popd > /dev/null || exit
   else
