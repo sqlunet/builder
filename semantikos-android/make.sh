@@ -14,7 +14,6 @@ trap on_err ERR
 
 source define_colors.sh
 source define_confirm.sh
-source define_distrib.sh xn
 
 # P A R A M S
 
@@ -57,6 +56,7 @@ echo "dataset: $dataset"
 echo "tag: $tag"
 echo "version: $version"
 echo "from: $from"
+source define_distrib.sh "$target"
 
 # D I R S
 
@@ -199,6 +199,13 @@ case "$from" in
                 ;;
 
        params) echo -e "${bY}${K}params${Z}"
-                echo "params $1 $2 $3 $4"
-                ;&
+                 echo "params $1 $2 $3 $4"
+                 ;&
+
+       dump) echo -e "${bY}${K}dump${Z}"
+                dump
+                ;;
+
+       *) echo -e "${R}Illegal op '$from'${Z}"
+                ;;
 esac

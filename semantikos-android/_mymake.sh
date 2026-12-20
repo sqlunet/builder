@@ -1,5 +1,7 @@
 #!/bin/bash
 # 06/09/2023
+#./_mymake.sh xn --plus make initial
+#./_mymake.sh xn --plus make params
 
 set -Eeo pipefail
 on_err() {
@@ -70,6 +72,9 @@ case "$from" in
               ;&
 
         end) echo -e "${bY}${K}end${Z}"
+              ;;
+
+        *) echo -e "${R}Illegal op '$from'${Z}"
               ;;
 esac
 
