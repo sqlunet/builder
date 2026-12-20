@@ -13,6 +13,7 @@ trap on_err ERR
 # S O U R C E S
 
 source define_colors.sh
+source define_confirm.sh
 
 # P A R A M S
 
@@ -33,6 +34,12 @@ version=$3
 if [ -z "${version}" ]; then
 	echo "define version as 3rd param"
 	exit 3
+fi
+
+from=$4
+echo $from
+if [ -z "${from}" ]; then
+	from=initial
 fi
 
 # D I R S
@@ -65,81 +72,113 @@ function collect_indexes() {
 
 # R U N
 
-echo -e "${Y}R E S T O R E${Z}"
-pushd "${src_dir}" > /dev/null || exit
+echo -e "${Y}M A K E${Z}"
 
-  echo -e "${Y}wn stub${Z}"
-  pushd "$module1" > /dev/null || exit
-  chmod +x ./restore-sqlite.sh
-  ./restore-sqlite.sh -y -d "${dest_db}"
-  popd > /dev/null || exit
+case "$from" in
 
-  for m in $other_modules; do
-    echo -e "${Y}${m}${Z}"
-    pushd ${m} > /dev/null || exit
-    chmod +x ./restore-sqlite.sh
-    ./restore-sqlite.sh -y -r "${dest_db}"
-    popd > /dev/null || exit
-  done
+        initial) echo -e "${bY}${K}initial${Z}"
+                confirm_or_exit "Start"
+                ;&
 
-popd > /dev/null || exit
+        sqlite) echo -e "${bY}${K}sqlite${Z}"
+                echo -e "${Y}R E S T O R E${Z}"
+                pushd "${src_dir}" > /dev/null || exit
 
-echo -e "${Y}A D D${Z}"
-sqlite3 -init "sql/pm.sql" "${dest_db}" .quit
-sqlite3 -init "sql/sources.sql" "${dest_db}" .quit
+                  echo -e "${Y}wn stub${Z}"
+                  pushd "$module1" > /dev/null || exit
+                    chmod +x ./restore-sqlite.sh
+                    ./restore-sqlite.sh -y -d "${dest_db}"
+                  popd > /dev/null || exit
 
-echo -e "${Y}S E A L${Z}"
-./meta.sh "${dest_db}" "wn/sql/build"
+                  for m in $other_modules; do
+                    echo -e "${Y}${m}${Z}"
+                    pushd ${m} > /dev/null || exit
+                    chmod +x ./restore-sqlite.sh
+                    ./restore-sqlite.sh -y -r "${dest_db}"
+                    popd > /dev/null || exit
+                  done
 
-echo -e "${Y}V A C U U M ${Z}"
-sqlite3 "${dest_db}" 'VACUUM'
+                popd > /dev/null || exit
+                ;&
 
+        sqlitex) echo -e "${bY}${K}sqlitex${Z}"
+                echo -e "${Y}A D D${Z}"
+                sqlite3 -init "sql/pm.sql" "${dest_db}" .quit
+                sqlite3 -init "sql/sources.sql" "${dest_db}" .quit
 
-echo -e "${Y}C O P Y ${Z}"
-echo "${bY}${K}db=${dest_db}${Z}"
-cp "${dest_db}" "${dest_dir}/${semantikos_db}"
+                echo -e "${Y}S E A L${Z}"
+                ./meta.sh "${dest_db}" "wn/sql/build"
 
-# echo -e "${Y}T R I M${Z}"
-# for t in bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs vn_words pb_words fn_words; do
-# 	sqlite3 "${dest_db}" "ALTER TABLE ${t} DROP COLUMN word;"
-# done
+                echo -e "${Y}V A C U U M ${Z}"
+                sqlite3 "${dest_db}" 'VACUUM'
+                ;&
 
-echo -e "${Y}I N D I C E S${Z}"
-unwanted_indices=$(collect_indexes "${src_dir}")
-for index in ${unwanted_indices}; do
-  echo "drop ${index}${Z}"
-  sqlite3 "${dest_db}" "DROP INDEX ${index};"
-  done
-sqlite3 -init "sql/indexes-all-sqlite.sql" "${dest_db}" .quit
+       copy)    echo -e "${bY}${K}copy${Z}"
+                echo -e "${Y}C O P Y ${Z}"
+                echo -e "${bB}${W}${db} -> ${semantikos_db}${Z}"
+                cp "${dest_db}" "${dest_semantikos_db}"
+                ;&
 
-echo -e "${Y}A D D   T E X T S E A R C H   A N D    V I E W   I N   N O N - D I S T   D B${Z}"
-sqlite3 -init "sql/textsearch-wn-sqlite.sql" "${dest_db}" .quit
-sqlite3 -init "sql/textsearch-sn-sqlite.sql" "${dest_db}" .quit
-sqlite3 -init "sql/textsearch-vn-sqlite.sql" "${dest_db}" .quit
-sqlite3 -init "sql/textsearch-fn-sqlite.sql" "${dest_db}" .quit
-sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_db}" .quit
+       indexes) echo -e "${Y}indexes${Z}"
+                echo -e "${Y}I N D E X E S${Z}"
+                unwanted_indices=$(collect_indexes "${src_dir}")
+                for index in ${unwanted_indices}; do
+                  echo "drop ${index}"
+                  sqlite3 "${dest_semantikos_db}" "DROP INDEX ${index};"
+                  done
+                sqlite3 -init "sql/indexes-all-sqlite.sql" "${dest_semantikos_db}" .quit
+                ;&
 
-exit
+       columns) echo -e "${Y}columns${Z}"
+                echo -e "${Y}C O L U M N S${Z}"
+                for t in vn_words pb_words fn_words bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs; do
+                   sql="ALTER TABLE ${t} DROP COLUMN word;"
+                   sqlite3 "${dest_semantikos_db}" "$sql"
+                done
+                ;&
 
-echo -e "${Y}P A C K${Z}"
-pushd ${dest_dir} > /dev/null || exit
-zip -r "${semantikos_db}.zip" "${semantikos_db}"
-popd > /dev/null || exit
+       textsearch) echo -e "${Y}textsearch${Z}"
+                echo -e "${Y}A D D   T E X T S E A R C H   A N D    V I E W   I N   N O N - D I S T   D B${Z}"
+                sqlite3 -init "sql/textsearch-wn-sqlite.sql" "${dest_semantikos_db}" .quit
+                sqlite3 -init "sql/textsearch-sn-sqlite.sql" "${dest_semantikos_db}" .quit
+                sqlite3 -init "sql/textsearch-vn-sqlite.sql" "${dest_semantikos_db}" .quit
+                sqlite3 -init "sql/textsearch-fn-sqlite.sql" "${dest_semantikos_db}" .quit
+                sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_semantikos_db}" .quit
+                ;;
 
-echo -e "${Y}M D 5 / S I Z E${Z}"
-pushd ${dest_dir} > /dev/null
-files="${semantikos_db} ${semantikos_db_zip}"
-echo "md5 and size for ${files}"
-for f in ${files}; do
-	md5sum "${f}" > "${f}".md5
-	stat -c '%s %n' "${f}"
-done
-md5sum "${files}" > distrib.md5
-stat -c '%s %n' "${files}" > distrib.size
-ls -1hs "${files}" > distrib.hsize
-echo -e "${G}"
-cat distrib.hsize
-echo -e "${Z}"
-popd > /dev/null
+       prepack) echo -e "${Y}pack${Z}"
+                echo -e "${Y}V A C U U M ${Z}"
+                sqlite3 "${dest_semantikos_db}" 'VACUUM'
+                ;&
 
-mv "${dest_db}" dist/
+       pack)    echo -e "${Y}pack${Z}"
+                echo -e "${Y}P A C K${Z}"
+                pushd ${dest_dir} > /dev/null || exit
+                zip -r "${semantikos_db}.zip" "${semantikos_db}"
+                popd > /dev/null || exit
+                ;&
+
+       md5size) echo -e "${Y}pack${Z}"
+                echo -e "${Y}M D 5 / S I Z E${Z}"
+                pushd ${dest_dir} > /dev/null
+                  files="${semantikos_db} ${semantikos_db_zip}"
+                  echo "md5 and size for ${files}"
+                  for f in ${files}; do
+                    md5sum "${f}" > "${f}".md5
+                    stat -c '%s %n' "${f}"
+                  done
+                  md5sum ${files} #> distrib.md5
+                  stat -c '%s %n' ${files} > distrib.size
+                  ls -1hs ${files} > distrib.hsize
+                  echo -e "${G}"
+                  cat distrib.hsize
+                  echo -e "${Z}"
+                popd > /dev/null
+                ;&
+       final)
+                pwd
+                if [ -e "${dest_db}" ]; then
+                  mv "${dest_db}" dist/
+                  fi
+                ;;
+esac

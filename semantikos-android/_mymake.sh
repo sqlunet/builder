@@ -40,7 +40,7 @@ echo -e "${Y}S E M A N T I K O S${Z}"
 case "$from" in
 
         initial) echo -e "${bY}${K}initial${Z}"
-              confirm_or_exit "Start"
+              confirm_or_exit "Start make"
               ;&
                 
         prepare) echo -e "${bY}${K}prepare${Z}"
@@ -48,8 +48,8 @@ case "$from" in
 		          ./_prepare.sh "$dataset"
               ;;
                 
-	      makexn) echo -e "${BG_B}${W} XN ${tag} ${version} ${Z}"
-		          ./make-xn.sh "${dataset}" "${TAG}" "${BUILD}"
+	      makexn) echo -e "${bY}${K}make${Z}"
+	            ./make-xn.sh "${dataset}" "${TAG}" "${BUILD}" "$1"
 		          ;;
 
 	      makeall) echo -e "${bY}${K}make${Z}"

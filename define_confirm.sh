@@ -4,12 +4,6 @@
 # Copyright (c) 2024. Bernard Bou.
 #
 
-R='\u001b[31m'
-G='\u001b[32m'
-B='\u001b[34m'
-Y='\u001b[33m'
-M='\u001b[35m'
-C='\u001b[36m'
 W='\u001b[37m'
 Z='\u001b[0m'
 E='\u001b[1m'
