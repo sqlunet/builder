@@ -92,7 +92,6 @@ for k in ${KEYS_ZIPS}; do
     pushd "${dir}" > /dev/null || exit
       ln -s "${z}" "./${k}.zip"
       unzip -q "${z}" -d "${k}"
-      collect_indexes "${dir}/${k}"
       tweak_script "${dir}/${k}"
     popd > /dev/null || exit
   else
