@@ -48,14 +48,10 @@ case "$from" in
 		          ./_prepare.sh "$dataset"
               ;;
                 
-	      makexn) echo -e "${bY}${K}make${Z}"
-	            ./make-xn.sh "${dataset}" "${TAG}" "${BUILD}" "$1"
+	      make) echo -e "${bY}${K}make${Z}"
+	            ./make.sh "${dataset}" "${TAG}" "${BUILD}" "$1"
 		          ;;
 
-	      makeall) echo -e "${bY}${K}make${Z}"
-              ./make-all.sh
-              ;&
-                
         upload) echo -e "${bY}${K}upload${Z}"
               confirm_or_exit "Upload"
 		          ./_upload.sh

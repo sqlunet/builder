@@ -14,6 +14,7 @@ trap on_err ERR
 
 source define_colors.sh
 source define_confirm.sh
+source define_distrib.sh ewn
 
 # P A R A M S
 
@@ -37,7 +38,6 @@ if [ -z "${version}" ]; then
 fi
 
 from=$4
-echo $from
 if [ -z "${from}" ]; then
 	from=initial
 fi
@@ -45,20 +45,17 @@ fi
 # D I R S
 
 src_dir="data/${dataset}"
-dest_dir='db'
 
 # F I L E S
 
-db='sqlunet.sqlite'
+db="${basedb}.sqlite"
 dest_db=$(readlink -m "${dest_dir}/${db}")
-semantikos_db='sqlunet.db'
+semantikos_db="${basedb}.db"
 semantikos_db_zip="${semantikos_db}.zip"
 
 dest_semantikos_db="${dest_dir}/${semantikos_db}"
 dest_semantikos_db_zip="${dest_dir}/${semantikos_db_zip}"
 
-module1="wn"
-other_modules="bnc fn pb vn sl sn pm su"
 modules="$module1 $other_modules"
 
 # C O L L E C T   I N D I C E S
@@ -103,11 +100,12 @@ case "$from" in
 
         sqlitex) echo -e "${bY}${K}sqlitex${Z}"
                 echo -e "${Y}A D D${Z}"
-                sqlite3 -init "sql/pm.sql" "${dest_db}" .quit
-                sqlite3 -init "sql/sources.sql" "${dest_db}" .quit
+                for sql in ${xsql}; do
+                    sqlite3 -init "sql/${sql}.sql" "${dest_db}" .quit
+                done
 
                 echo -e "${Y}S E A L${Z}"
-                ./meta.sh "${dest_db}" "wn/sql/build"
+                ./meta.sh "${dest_db}" "${short}/sql/build"
 
                 echo -e "${Y}V A C U U M ${Z}"
                 sqlite3 "${dest_db}" 'VACUUM'
@@ -121,17 +119,20 @@ case "$from" in
 
        indexes) echo -e "${Y}indexes${Z}"
                 echo -e "${Y}I N D E X E S${Z}"
-                unwanted_indices=$(collect_indexes "${src_dir}")
-                for index in ${unwanted_indices}; do
-                  echo "drop ${index}"
-                  sqlite3 "${dest_semantikos_db}" "DROP INDEX ${index};"
-                  done
-                sqlite3 -init "sql/indexes-all-sqlite.sql" "${dest_semantikos_db}" .quit
+                unwanted_indexes=$(collect_indexes "${src_dir}")
+                for index in ${unwanted_indexes}; do
+                      echo "drop ${index}"
+                      sqlite3 "${dest_semantikos_db}" "DROP INDEX ${index};"
+                done
+                for index in ${add_indexes}; do
+                      echo "drop ${index}"
+                      sqlite3 -init "sql/indexes-${index}-sqlite.sql" "${dest_semantikos_db}" .quit
+                done
                 ;&
 
        columns) echo -e "${Y}columns${Z}"
                 echo -e "${Y}C O L U M N S${Z}"
-                for t in vn_words pb_words fn_words bnc_bncs bnc_convtasks bnc_imaginfs bnc_spwrs; do
+                for t in ${drop_tables}; do
                    sql="ALTER TABLE ${t} DROP COLUMN word;"
                    sqlite3 "${dest_semantikos_db}" "$sql"
                 done
@@ -139,10 +140,9 @@ case "$from" in
 
        textsearch) echo -e "${Y}textsearch${Z}"
                 echo -e "${Y}A D D   T E X T S E A R C H   A N D    V I E W   I N   N O N - D I S T   D B${Z}"
-                sqlite3 -init "sql/textsearch-wn-sqlite.sql" "${dest_semantikos_db}" .quit
-                sqlite3 -init "sql/textsearch-sn-sqlite.sql" "${dest_semantikos_db}" .quit
-                sqlite3 -init "sql/textsearch-vn-sqlite.sql" "${dest_semantikos_db}" .quit
-                sqlite3 -init "sql/textsearch-fn-sqlite.sql" "${dest_semantikos_db}" .quit
+                for ts in ${tss}; do
+                    sqlite3 -init "sql/textsearch-${ts}-sqlite.sql" "${dest_semantikos_db}" .quit
+                done
                 sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_semantikos_db}" .quit
                 ;;
 
