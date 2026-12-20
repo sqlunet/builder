@@ -14,7 +14,7 @@ trap on_err ERR
 
 source define_colors.sh
 source define_confirm.sh
-source define_distrib.sh ewn
+source define_distrib.sh xn
 
 # P A R A M S
 
@@ -144,7 +144,7 @@ case "$from" in
                     sqlite3 -init "sql/textsearch-${ts}-sqlite.sql" "${dest_semantikos_db}" .quit
                 done
                 sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_semantikos_db}" .quit
-                ;;
+                ;&
 
        prepack) echo -e "${Y}pack${Z}"
                 echo -e "${Y}V A C U U M ${Z}"

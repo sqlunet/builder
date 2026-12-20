@@ -102,8 +102,10 @@ case "$1" in
         export module1='fn'
         export other_modules=''
         export xsql='sources'
-        export tss="fn"
+        export add_indexes='fn'
+        export tss="fn fn2"
         export add_indexes=''
+        export source_trim='DELETE FROM sources WHERE name <> 'FrameNet''
         ;;
 
 *)      echo 'Illegal value'
