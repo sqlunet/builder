@@ -18,6 +18,7 @@ function dump(){
         echo "other module: ${other_modules}"
         echo "sql extra keys: ${xsql}"
         echo "drop cols from tables: ${drop_cols_from_tables}"
+        for tc in ${drop_cols_from_tables}; do IFS='#' read -ra t_c <<< "$tc"; echo "  col ${t_c[1]} in table ${t_c[0]}"; done
         echo "add index keys: ${add_indexes}"
         echo "text search keys: ${textsearch_keys}"
         echo "view keys: ${view}"
@@ -33,7 +34,7 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc fn pb vn sl sn pm su'
         export xsql='pm sources'
-        export drop_cols_from_tables='vn_words#words pb_words#words fn_words#words bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words'
+        export drop_cols_from_tables='vn_words#word pb_words#word fn_words#word bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export add_indexes='all'
         export textsearch_keys="wn sn vn fn"
         ;;
@@ -45,7 +46,7 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc fn pb vn sl sn pm'
         export xsql='pm sources'
-        export drop_cols_from_tables='vn_words#words pb_words#words fn_words#words bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words'
+        export drop_cols_from_tables='vn_words#word pb_words#word fn_words#word bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export add_indexes='all'
         export textsearch_keys="wn sn vn fn"
         ;;
@@ -56,7 +57,7 @@ case "$1" in
         export basedb='sqlunet-ewn'
         export module1='wn'
         export other_modules='bnc'
-        export drop_cols_from_tables='bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words'
+        export drop_cols_from_tables='bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export add_indexes='wn'
         export textsearch_keys="wn"
         export source_trim="name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'BNC' AND name <> 'SyntagNet'"
@@ -70,7 +71,7 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc'
         export xsql='sources'
-        export drop_cols_from_tables='bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words'
+        export drop_cols_from_tables='bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export add_indexes='wn'
         export textsearch_keys="wn"
         export source_trim="name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'BNC' AND name <> 'SyntagNet'"
@@ -83,7 +84,7 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc sn'
         export xsql='sources'
-        export drop_cols_from_tables="bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words sn_syntagms#sensekey1 sn_syntagms#sensekey2"
+        export drop_cols_from_tables="sn_syntagms#sensekey1 sn_syntagms#sensekey2 bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word"
         export add_indexes=''
         export textsearch_keys="wn sn"
         export source_trim="name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'SyntagNet' AND name <> 'BNC'"
@@ -96,7 +97,7 @@ case "$1" in
         export module1='wn'
         export other_modules='bnc vn'
         export xsql='sources'
-        export drop_cols_from_tables='vn_words#words pb_words#words bnc_bncs#words bnc_convtasks#words bnc_imaginfs#words bnc_spwrs#words'
+        export drop_cols_from_tables='vn_words#word pb_words#word bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export textsearch_keys="vn"
         export add_indexes='vn'
         export source_trim="name <> 'WordNet' AND name <> 'Open English Wordnet' AND name <> 'Open English Namenet' AND name <> 'VerbNet' AND name <> 'PropBank' AND name <> 'SyntagNet'"
