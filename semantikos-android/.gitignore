@@ -17,6 +17,6 @@
 /zip/
 /bitbucket/
 /dist/
-
+/data/
 /.env
 /*.sqlite
