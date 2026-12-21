@@ -23,7 +23,7 @@ export Z='\u001b[0m'
 
 # D I R
 
-thisdir=`dirname $(readlink -m "$0")`
+thisdir=$(dirname "$(readlink -m "$0")")
 sqldir="${thisdir}/sql"
 
 # M A I N
@@ -55,7 +55,7 @@ fi
 # D A T A (PARAM 1)
 
 dbdata=
-if [ "$1" == "-r" -o -e "${sqldir}/data_resolved" ]; then
+if [ "$1" == "-r" ] || [ -e "${sqldir}/data_resolved" ]; then
 	dbdata=_resolved
 	shift
 fi
@@ -102,14 +102,16 @@ tempdir=$(mktemp -d /tmp/sqlite.XXXXXXXXX)
 function to_temp()
 {
 	local sqlfile="$1"
-	local base="$(basename "${sqlfile}")"
+	local base
+	base="$(basename "${sqlfile}")"
 	echo "${tempdir}/${base}"
 }
 
 function fast()
 {
 	local sqlfile="$1" # can be or include *
-	local base="$(basename "${sqlfile}")"
+	local base
+	base="$(basename "${sqlfile}")"
 	local sqlfile2="${tempdir}/${base}"
 	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat ${sqlfile})" "${commit}" "${pragmas_default}"
 }
@@ -130,14 +132,16 @@ function process()
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
-	local base="$(basename "${sqlfile}")"
+	local base
+	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	case ${op} in
 	create|index|cleanup|anchor|reference|data)
 		sqlite3 -init "${sqlfile}" "${db}" .quit
 		;;
 	other|*)
-		local sqlfile2=$(fast_to_temp "${sqlfile}")
+		local sqlfile2
+		sqlfile2=$(fast_to_temp "${sqlfile}")
 		sqlite3 -init "${sqlfile2}" "${db}" .quit
 		;;
 	esac
