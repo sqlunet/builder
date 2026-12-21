@@ -1,5 +1,18 @@
 #!/bin/bash
-# 06/09/2023
+#
+# Copyright (c) 2026. Bernard Bou.
+# 16/12/2026
+#
+
+set -eo pipefail
+on_err() {
+	local exit_code=$?
+	local line_no=${BASH_LINENO[0]}
+	local source_file=${BASH_SOURCE[1]}
+  local source_file=${BASH_SOURCE[1]}
+  echo "Error in ${source_file}, line ${line_no} (exit code: ${exit_code})."
+}
+trap on_err ERR
 
 # C O N S T S
 
@@ -49,8 +62,10 @@ valenceunits_annosets
 valenceunits
 words
 "
+
+thisdir=$(dirname "$(readlink -m "$0")")
+sqldir="${thisdir}/sql"
 dbtype=sqlite
-ops="create data index cleanup reference"
 
 # C O L O R S
 
@@ -62,26 +77,17 @@ export M='\u001b[35m'
 export C='\u001b[36m'
 export Z='\u001b[0m'
 
-# D I R
-
-thisdir=$(dirname "$(readlink -m "$0")")
-sqldir="${thisdir}/sql"
-
 # M A I N
 
 if [ "$1" == "-y" ]; then
 	silent=true
-	shift
+	[ "$#" -eq 0 ] || shift
 else
   echo -e "${Y}Restore utility for ${dbtype}${Z}"
-  echo -e "${R}-the -d switch will delete an existing database with this name${Z}"
   read -r -p "Are you sure? [y/N] " response
   case "$response" in
-      [yY][eE][sS]|[yY])
-          ;;
-      *)
-          exit 1
-          ;;
+	[yY][eE][sS] | [yY]) ;;
+	*) exit 1 ;;
   esac
 fi
 
@@ -90,28 +96,22 @@ fi
 dbdelete=
 if [ "$1" == "-d" ]; then
 	dbdelete=true
-	shift
+	[ "$#" -eq 0 ] || shift
+	if [[ "${silent}" != "true" ]]; then
+		echo -e "${R}The -d switch will delete an existing database with this name${Z}"
+		read -r -p "Are you sure you want to delete an existing database ? [y/N] " response
+		case "$response" in
+		[yY][eE][sS] | [yY]) ;;
+		*) exit 2 ;;
+		esac
+fi
 fi
 
-# D A T A (PARAM 1)
-
-dbdata=
-if [ "$1" == "-r" ] || [ -e "${sqldir}/data_resolved" ]; then
-	dbdata=_resolved
-	shift
-fi
-
-if [ "$1" == "-u" ]; then
-	dbdata=_updated
-  ops="update"
-	shift
-fi
-
-# D A T A B A S E (PARAM)
+# D A T A B A S E (PARAM 2)
 
 db="$1"
 if [ -z "${db}" ]; then
-	read -p "Enter ${dbtype} database name: " db
+	read -r -p "Enter ${dbtype} database name: " db
 fi
 if [[ "${db}" != *.sqlite ]]; then
 	db="${db}.sqlite"
@@ -140,36 +140,33 @@ commit="COMMIT TRANSACTION;"
 
 tempdir=$(mktemp -d /tmp/sqlite.XXXXXXXXX)
 
-function to_temp()
-{
+function to_temp() {
 	local sqlfile="$1"
 	local base
 	base="$(basename "${sqlfile}")"
 	echo "${tempdir}/${base}"
 }
 
-function fast()
-{
+function fast() {
 	local sqlfile="$1" # can be or include *
 	local base
 	base="$(basename "${sqlfile}")"
 	local sqlfile2="${tempdir}/${base}"
-	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat ${sqlfile})" "${commit}" "${pragmas_default}"
+	printf '%s\n%s\n%s\n%s\n%s' "${pragmas_quick}" "${begin}" "$(cat "${sqlfile}")" "${commit}" "${pragmas_default}"
 }
 
-function fast_to_temp()
-{
+function fast_to_temp() {
 	local sqlfile="$1" # can be or include *
+	local tempfile
 	tempfile=$(to_temp "${sqlfile}")
-	fast "${sqlfile}" > "${tempfile}"
+	fast "${sqlfile}" >"${tempfile}"
 	echo "${tempfile}"
 }
 
-function process()
-{
+function process() {
 	local sqlfile="$1"
 	local op="$2"
-	if [ ! -e "${sqlfile}" ];then
+	if [ ! -e "${sqlfile}" ]; then
 		echo -e "${R}${sqlfile} does not exist${Z}"
 		return
 	fi
@@ -177,31 +174,28 @@ function process()
 	base="$(basename "${sqlfile}")"
 	#echo "${base}"
 	case ${op} in
-	create|index|cleanup|anchor|reference|data)
-		sqlite3 -init "${sqlfile}" "${db}" .quit
+	create | index | reference | data)
+		sqlite3 -bail -init "${sqlfile}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
-	other|*)
+	other | *)
 		local sqlfile2
 		sqlfile2=$(fast_to_temp "${sqlfile}")
-		sqlite3 -init "${sqlfile2}" "${db}" .quit
+		sqlite3 -bail -init "${sqlfile2}" "${db}" .quit 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}" 2>>LOG || echo -e "${R}FAILED ${sqlfile}${Z}"
 		;;
 	esac
 }
 
-function dbexists()
-{
+function dbexists() {
 	test -e "${db}"
 	return $? 
 }
 
-function deletedb()
-{
+function deletedb() {
 	echo -e "${M}delete ${db}${Z}"
 	rm -f "${db}"
 }
 
-function createdb()
-{
+function createdb() {
 	echo -e "${M}create ${db}${Z}"
 	touch "${db}"
 }
@@ -211,45 +205,37 @@ function createdb()
 echo -e "${M}restoring ${db}${Z}"
 
 #database
-if [ ! -z "${dbdelete}" ]; then
+if [[ "${dbdelete}" == "true" ]]; then
 	deletedb
 fi
-if ! dbexists; then
+if dbexists; then
+  echo -e "${R}A database exists with this name. Use the -d switch to delete it.${Z}"
+  exit 1
+else
 	createdb
 fi
 
 # modules
 for m in ${modules}; do
 	echo -e "${C}${m}${Z}"
-	for op in ${ops}; do
+	for op in create data index reference; do
 		echo -e "${M}${op}${Z}"
 		case ${op} in
 			data) 
-				dir="${sqldir}/data${dbdata}"
+			dir="${sqldir}/${op}"
 				suffix=
-				prefix=
 				;;
-		 	create|index|cleanup|anchor|reference)
+		create | index | reference)
 		 		dir="${sqldir}/${dbtype}/${op}"
 				suffix="-${op}"
-				prefix=
-		 		;;
-		 	update)
-		 		dir="${sqldir}/data${dbdata}"
-				suffix=
-				prefix="update_"
 		 		;;
 		esac
-		#echo -e "dir=${M}${dir}${Z}"
-		if [ ! -d "${dir}" ]; then
-			  continue
-			fi
 		for table in ${tables}; do
-			f="${dir}/${prefix}${table}${suffix}.sql"
-			if [ ! -e "${f}" ]; then
+			f="${dir}/${table}${suffix}.sql"
+			if [ ! -e "${f}" ] && [ "${op}" == "reference" ]; then
 			  continue
 			fi
-			echo -e "sql=${Y}$(basename ${f})${Z}"
+			echo -e "sql=${Y}$(basename "${f}")${Z}"
 			process "${f}" "${op}"
 		done
 	done
