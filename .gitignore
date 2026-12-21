@@ -5,8 +5,6 @@
 /nids*
 /sers*/
 /sers*
-/_sers*
-/_sers*/
 /resources/
 /temp*
 /temp*/
@@ -35,6 +33,7 @@
 /**/archive/*
 /**/*.sqlite
 /**/*.jar
+/**/_*
 
 /.idea/workspace.xml
 /.env
