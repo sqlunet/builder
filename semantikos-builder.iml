@@ -3,6 +3,7 @@
   <component name="AdditionalModuleElements">
     <content url="file://$MODULE_DIR$" dumb="true">
       <excludeFolder url="file://$MODULE_DIR$/dist" />
+      <excludeFolder url="file://$MODULE_DIR$/nids" />
       <excludeFolder url="file://$MODULE_DIR$/semantikos-android/data" />
       <excludeFolder url="file://$MODULE_DIR$/semantikos-android/db" />
       <excludeFolder url="file://$MODULE_DIR$/semantikos-android/db-all" />
