@@ -5,14 +5,14 @@
       <excludeFolder url="file://$MODULE_DIR$/_sers_out" />
       <excludeFolder url="file://$MODULE_DIR$/_sql" />
       <excludeFolder url="file://$MODULE_DIR$/data" />
+      <excludeFolder url="file://$MODULE_DIR$/nids" />
+      <excludeFolder url="file://$MODULE_DIR$/nids_out" />
       <excludeFolder url="file://$MODULE_DIR$/sers" />
       <excludeFolder url="file://$MODULE_DIR$/sers_out" />
       <excludeFolder url="file://$MODULE_DIR$/sql" />
-      <excludeFolder url="file://$MODULE_DIR$/nids" />
-      <excludeFolder url="file://$MODULE_DIR$/nids_out" />
+      <excludeFolder url="file://$MODULE_DIR$/sql-31" />
       <excludeFolder url="file://$MODULE_DIR$/sql-base" />
       <excludeFolder url="file://$MODULE_DIR$/sql-plus" />
-      <excludeFolder url="file://$MODULE_DIR$/sql-31" />
     </content>
   </component>
 </module>

@@ -1,5 +1,5 @@
 OEWN
-	./_mymake.sh	
+	./_my	
 		./_sync_all.sh
 			sync with upstream github
 		./make.sh
@@ -13,8 +13,8 @@ OEWN
 			sqlite -> x-englishwordnet/sqlite @ github
 			wndbx -> x-englishwordnet/wndb @ github
 			
-SQLUNET2
-	_/mymake.sh
+SQLUNET
+	_/my
 		generate legacy maps
 		generate schema
 		./build.sh 
@@ -24,7 +24,7 @@ SQLUNET2
 		mysql,sqlite -> sqlunet/oewn2/2 @ sourceforge
 		
 SEMANTIKOS
-	_/mymake.sh
+	_/my
 		build data for xn,ewn,wn,sn,vn,fn
 	-/upload.sh
 		sourceforge
