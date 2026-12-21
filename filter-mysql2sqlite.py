@@ -8,17 +8,18 @@ import re
 c_en1=r'([^\s]+)\s*ENUM\s*\(([^)]+)\)'
 c_en2=r'\1 CHARACTER (1) CHECK( \1 IN (\2) )'
 
-c_cs1=r'CHARACTER\s+SET\s+utf8\s*'
+# CHARACTER SET utf8mb4
+c_cs1=r'CHARACTER\s+SET\s+utf8mb4\s*'
 c_cs2=r''
 
+# COLLATE utf8mb4_bin
 c_bc1=r'COLLATE\s+utf8_bin\s*'
 c_bc2=r''
 
+# COLLATE utf8mb4_0900_as_ci
+# COLLATE utf8mb4_0900_as_cs
 c_cc1=r'COLLATE\s+utf8mb4_0900_as_c[si]\s*'
 c_cc2=r''
-
-c_dcs1=r'DEFAULT\s+CHARSET=utf8mb4'
-c_dcs2=r''
 
 c_uk1=r'UNIQUE\s+KEY\s'
 c_uk2=r'UNIQUE'
@@ -80,7 +81,6 @@ for line in lines:
 		line=replace(c_bc1,c_bc2,line)
 		line=replace(c_cc1,c_cc2,line)
 		line=replace(c_cs1,c_cs2,line)
-		line=replace(c_dcs1,c_dcs2,line)
 		line=replace(c_uk1,c_uk2,line)
 	elif altering:
 		line=replace(k_l1,k_l2,line)
