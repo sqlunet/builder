@@ -95,7 +95,7 @@ case "$1" in
         export dest_dir='db-vn'
         export basedb='sqlunet-vn'
         export module1='wn'
-        export other_modules='bnc vn'
+        export other_modules='bnc vn pb'
         export xsql='sources'
         export drop_cols_from_tables='vn_words#word pb_words#word bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
         export textsearch_keys="vn"

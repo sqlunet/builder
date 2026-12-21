@@ -58,9 +58,8 @@ case "$from" in
               ;&
                 
         prepare) echo -e "${bY}${K}prepare${Z}"
-              confirm_or_exit "Prepare"
-		          ./prepare.sh "$dataset"
-              ;;
+              ./prepare.sh "$dataset"
+              ;&
                 
 	      make) echo -e "${bY}${K}make${Z}"
 	            ./make.sh "${target}" "${dataset}" "${TAG}" "${BUILD}" $1

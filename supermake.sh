@@ -105,5 +105,8 @@ case "$from" in
 
         end) echo -e "${bY}${K}end${Z}"
                 ;;
+
+        *) echo -e "${R}Illegal op '$from'${Z}"
+              ;;
 esac
 
