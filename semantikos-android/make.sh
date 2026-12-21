@@ -64,13 +64,14 @@ src_dir="data/${dataset}"
 
 # F I L E S
 
+dest_dir="db${suffix}"
+basedb="sqlunet${suffix}"
 db="${basedb}.sqlite"
 dest_db=$(readlink -m "${dest_dir}/${db}")
 semantikos_db="${basedb}.db"
 semantikos_db_zip="${semantikos_db}.zip"
 
 dest_semantikos_db="${dest_dir}/${semantikos_db}"
-dest_semantikos_db_zip="${dest_dir}/${semantikos_db_zip}"
 
 modules="$module1 $other_modules"
 
@@ -97,19 +98,20 @@ case "$from" in
                 echo -e "${Y}R E S T O R E${Z}"
                 pushd "${src_dir}" > /dev/null || exit
 
-                  echo -e "${Y}wn stub${Z}"
-                  pushd "$module1" > /dev/null || exit
-                    chmod +x ./restore-sqlite.sh
-                    ./restore-sqlite.sh -y -d "${dest_db}"
-                  popd > /dev/null || exit
-
-                  for m in $other_modules; do
+                echo -e "${Y}wn stub${Z}"
+                if [ -n "$module1" ]; then
+                    pushd "$module1" > /dev/null || exit
+                        chmod +x ./restore-sqlite.sh
+                        ./restore-sqlite.sh -y -d "${dest_db}"
+                    popd > /dev/null || exit
+                fi
+                for m in $other_modules; do
                     echo -e "${Y}${m}${Z}"
-                    pushd ${m} > /dev/null || exit
+                    pushd "${m}" > /dev/null || exit
                     chmod +x ./restore-sqlite.sh
                     ./restore-sqlite.sh -y -r "${dest_db}"
                     popd > /dev/null || exit
-                  done
+                done
 
                 popd > /dev/null || exit
                 ;&
@@ -121,8 +123,7 @@ case "$from" in
                 done
 
                 echo -e "${Y}S E A L${Z}"
-                ./meta.sh "${dest_db}" "${short}/sql/build"
-
+                ./meta.sh "${dest_db}" "${suffix:1}/sql/build"
                 echo -e "${Y}V A C U U M ${Z}"
                 sqlite3 "${dest_db}" 'VACUUM'
                 ;&
@@ -172,25 +173,25 @@ case "$from" in
 
        pack)    echo -e "${Y}pack${Z}"
                 echo -e "${Y}P A C K${Z}"
-                pushd ${dest_dir} > /dev/null || exit
+                pushd "${dest_dir}" > /dev/null || exit
                 zip -r "${semantikos_db}.zip" "${semantikos_db}"
                 popd > /dev/null || exit
                 ;&
 
        md5size) echo -e "${Y}pack${Z}"
                 echo -e "${Y}M D 5 / S I Z E${Z}"
-                pushd ${dest_dir} > /dev/null
+                pushd "${dest_dir}" > /dev/null
                   files="${semantikos_db} ${semantikos_db_zip}"
                   echo "md5 and size for ${files}"
                   for f in ${files}; do
-                    md5sum "${f}" > "${f}".md5
+                    md5sum "${f}"          > "${f}".md5
                     stat -c '%s %n' "${f}"
                   done
-                  md5sum ${files} #> distrib.md5
-                  stat -c '%s %n' ${files} > distrib.size
-                  ls -1hs ${files} > distrib.hsize
+                  md5sum ${files}          > "distrib${suffix}.md5"
+                  stat -c '%s %n' ${files} > "distrib${suffix}.size"
+                  ls -1hs ${files}         > "distrib${suffix}.hsize"
                   echo -e "${G}"
-                  cat distrib.hsize
+                  cat "distrib${suffix}.hsize"
                   echo -e "${Z}"
                 popd > /dev/null
                 ;&

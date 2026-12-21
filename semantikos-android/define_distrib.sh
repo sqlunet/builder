@@ -11,9 +11,7 @@ on_err() {
 trap on_err ERR
 
 function dump(){
-        echo "short: ${short}"
-        echo "dest dir: ${dest_dir}"
-        echo "base db: ${basedb}"
+        echo "suffix: ${suffix}"
         echo "module1: ${module1}"
         echo "other module: ${other_modules}"
         echo "sql extra keys: ${xsql}"
@@ -27,10 +25,8 @@ function dump(){
 
 case "$1" in
 
-'Xn')
-        export short="$1"
-        export dest_dir='DB'
-        export basedb='sqlunetx'
+'XN')
+        export suffix='xx'
         export module1='wn'
         export other_modules='bnc fn pb vn sl sn pm su'
         export xsql='pm sources'
@@ -40,9 +36,7 @@ case "$1" in
         ;;
 
 'xn')
-        export short="$1"
-        export dest_dir='db'
-        export basedb='sqlunet'
+        export suffix=''
         export module1='wn'
         export other_modules='bnc fn pb vn sl sn pm'
         export xsql='pm sources'
@@ -52,9 +46,7 @@ case "$1" in
         ;;
 
 'ewn'|'oewn')
-        export short="$1"
-        export dest_dir='db-ewn'
-        export basedb='sqlunet-ewn'
+        export suffix='-ewn'
         export module1='wn'
         export other_modules='bnc'
         export drop_cols_from_tables='bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'
@@ -65,9 +57,7 @@ case "$1" in
         ;;
 
 'wn')
-        export short="$1"
-        export dest_dir='db-wn'
-        export basedb='sqlunet-wn'
+        export suffix='-wn'
         export module1='wn'
         export other_modules='bnc'
         export xsql='sources'
@@ -78,9 +68,7 @@ case "$1" in
         ;;
 
 'sn')
-        export short="$1"
-        export dest_dir='db-sn'
-        export basedb='sqlunet-sn'
+        export suffix='-sn'
         export module1='wn'
         export other_modules='bnc sn'
         export xsql='sources'
@@ -91,9 +79,7 @@ case "$1" in
          ;;
 
 'vn')
-        export short="$1"
-        export dest_dir='db-vn'
-        export basedb='sqlunet-vn'
+        export suffix='-vn'
         export module1='wn'
         export other_modules='bnc vn pb'
         export xsql='sources'
@@ -104,11 +90,9 @@ case "$1" in
         ;;
 
 'fn')
-        export short="$1"
-        export dest_dir='db-fn'
-        export basedb='sqlunet-fn'
-        export module1='fn'
-        export other_modules=''
+        export suffix='-fn'
+        export module1=''
+        export other_modules='fn'
         export xsql='sources'
         export add_indexes='fn'
         export textsearch_keys="fn fn2"
