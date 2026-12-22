@@ -45,8 +45,8 @@ case "$1" in
         export textsearch_keys="wn sn vn fn"
         ;;
 
-'ewn'|'oewn')
-        export suffix='-ewn'
+'oewn')
+        export suffix='-oewn'
         export module1='wn'
         export other_modules='bnc'
         export drop_cols_from_tables='bnc_bncs#word bnc_convtasks#word bnc_imaginfs#word bnc_spwrs#word'

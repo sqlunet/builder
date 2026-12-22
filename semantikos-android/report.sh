@@ -31,8 +31,8 @@ datadir="$(readlink -m data/semantikos/${dbtag})"
 mkdir -p ${datadir}
 #echo "datadir=${datadir}"
 
-semantikos_db=sqlunet-ewn.db
-semantikos_sql=sqlunet-ewn${disttag}.sql
+semantikos_db=sqlunet-oewn.db
+semantikos_sql=sqlunet-oewn${disttag}.sql
 semantikos_db_zip=${semantikos_db}.zip
 semantikos_sql_zip=${semantikos_sql}.zip
 
@@ -48,11 +48,11 @@ for f in ${files}; do
 	stat -c '%s %n' ${f}
 done
 
-md5sum ${files} > distrib-ewn.md5
-stat -c '%s %n' ${files} > distrib-ewn.size
-ls -1hs ${files} > distrib-ewn.hsize
+md5sum ${files} > distrib-oewn.md5
+stat -c '%s %n' ${files} > distrib-oewn.size
+ls -1hs ${files} > distrib-oewn.hsize
 echo -e ${G}
-cat distrib-ewn.hsize
+cat distrib-oewn.hsize
 echo -e ${Z}
 
 popd > /dev/null

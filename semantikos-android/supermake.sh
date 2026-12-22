@@ -22,7 +22,7 @@ source define_build.sh
 
 # target
 case "$1" in
-	'xn'|'wn'|'ewn'|'vn'|'sn'|'fn')
+	'xn'|'wn'|'oewn'|'vn'|'sn'|'fn'|'all')
 		target="$1"
 		[ "$#" -eq 0 ] || shift
 		;;
@@ -62,7 +62,13 @@ case "$from" in
               ;&
                 
 	      make) echo -e "${bY}${K}make${Z}"
-	            ./make.sh "${target}" "${dataset}" "${TAG}" "${BUILD}" $1
+	            if [ "${target}" == "all" ]; then
+	              for t in xn wn oewn vn sn fn; do
+	                ./make.sh "${t}" "${dataset}" "${TAG}" "${BUILD}" $1
+	              done
+	            else
+	              ./make.sh "${target}" "${dataset}" "${TAG}" "${BUILD}" $1
+	            fi
 		          ;;
 
         upload) echo -e "${bY}${K}upload${Z}"

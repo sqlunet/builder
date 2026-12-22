@@ -19,10 +19,10 @@ source define_confirm.sh
 
 echo "from $*"
 
-# xn,wn,ewn,vn,sn,fn
+# xn,wn,oewn,vn,sn,fn
 target="$1"
 if [ -z "$target" ]; then
-	echo "define target as 1st param [xn,wn,ewn,vn,sn,fn]"
+	echo "define target as 1st param [xn,wn,oewn,vn,sn,fn]"
 	exit 1
 fi
 
@@ -64,7 +64,7 @@ src_dir="data/${dataset}"
 
 # F I L E S
 
-dest_dir="db${suffix}"
+dest_dir="dist/${dataset}/db${suffix}"
 basedb="sqlunet${suffix}"
 db="${basedb}.sqlite"
 dest_db=$(readlink -m "${dest_dir}/${db}")
@@ -91,7 +91,8 @@ echo -e "${Y}M A K E${Z}"
 case "$from" in
 
         initial) echo -e "${bY}${K}initial${Z}"
-                confirm_or_exit "Start"
+                # confirm_or_exit "Start"
+                mkdir -p "${dest_dir}"
                 ;&
 
         sqlite) echo -e "${bY}${K}sqlite${Z}"
@@ -166,7 +167,7 @@ case "$from" in
                 sqlite3 -init "sql/views-wn-sqlite.sql" "${dest_semantikos_db}" .quit
                 ;&
 
-       prepack) echo -e "${Y}pack${Z}"
+       prepack) echo -e "${Y}prepack${Z}"
                 echo -e "${Y}V A C U U M ${Z}"
                 sqlite3 "${dest_semantikos_db}" 'VACUUM'
                 ;&
